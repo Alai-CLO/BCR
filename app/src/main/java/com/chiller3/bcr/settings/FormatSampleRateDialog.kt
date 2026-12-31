@@ -34,6 +34,7 @@ import com.chiller3.bcr.R
 import com.chiller3.bcr.format.Format
 import com.chiller3.bcr.format.RangedSampleRateInfo
 import com.chiller3.bcr.format.SampleRateInfo
+import com.chiller3.bcr.ui.CommandAlertDialogDefaults
 
 @Composable
 fun FormatSampleRateDialog(
@@ -51,6 +52,11 @@ fun FormatSampleRateDialog(
     val settings = formatSampleRateTextFieldSettings()
 
     AlertDialog(
+        shape = CommandAlertDialogDefaults.shape,
+        containerColor = CommandAlertDialogDefaults.containerColor,
+        titleContentColor = CommandAlertDialogDefaults.titleContentColor,
+        textContentColor = CommandAlertDialogDefaults.textContentColor,
+        tonalElevation = CommandAlertDialogDefaults.tonalElevation,
         title = { Text(text = stringResource(R.string.format_sample_rate_dialog_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(state = rememberScrollState())) {

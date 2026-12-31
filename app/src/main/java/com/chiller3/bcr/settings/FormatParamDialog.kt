@@ -34,6 +34,7 @@ import com.chiller3.bcr.R
 import com.chiller3.bcr.format.Format
 import com.chiller3.bcr.format.RangedParamInfo
 import com.chiller3.bcr.format.RangedParamType
+import com.chiller3.bcr.ui.CommandAlertDialogDefaults
 
 @Composable
 fun FormatParamDialog(
@@ -66,6 +67,11 @@ fun FormatParamDialog(
     val settings = formatParamTextFieldSettings(paramInfo, multiplier)
 
     AlertDialog(
+        shape = CommandAlertDialogDefaults.shape,
+        containerColor = CommandAlertDialogDefaults.containerColor,
+        titleContentColor = CommandAlertDialogDefaults.titleContentColor,
+        textContentColor = CommandAlertDialogDefaults.textContentColor,
+        tonalElevation = CommandAlertDialogDefaults.tonalElevation,
         title = { Text(text = stringResource(R.string.format_param_dialog_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(state = rememberScrollState())) {

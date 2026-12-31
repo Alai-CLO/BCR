@@ -32,6 +32,7 @@ import com.chiller3.bcr.R
 import com.chiller3.bcr.output.DaysRetention
 import com.chiller3.bcr.output.NoRetention
 import com.chiller3.bcr.output.Retention
+import com.chiller3.bcr.ui.CommandAlertDialogDefaults
 
 @Composable
 fun FileRetentionDialog(
@@ -57,6 +58,11 @@ fun FileRetentionDialog(
     }
 
     AlertDialog(
+        shape = CommandAlertDialogDefaults.shape,
+        containerColor = CommandAlertDialogDefaults.containerColor,
+        titleContentColor = CommandAlertDialogDefaults.titleContentColor,
+        textContentColor = CommandAlertDialogDefaults.textContentColor,
+        tonalElevation = CommandAlertDialogDefaults.tonalElevation,
         title = { Text(text = stringResource(R.string.file_retention_dialog_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(state = rememberScrollState())) {

@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2026 Andrew Gunnerson
+ * SPDX-FileCopyrightText: 2026 Lunaris AOSP
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -7,6 +8,7 @@ package com.chiller3.bcr.ui
 
 import android.content.SharedPreferences
 import androidx.compose.foundation.OverscrollEffect
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.FlingBehavior
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +27,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
@@ -42,56 +45,152 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.chiller3.bcr.Preferences
 import com.chiller3.bcr.ui.theme.Icons
 
 object PreferenceDefaults {
     val HorizontalPadding = 16.dp
-    val SegmentedGap = ListItemDefaults.SegmentedGap
+    val SegmentedGap = 0.dp
 
-    // Equal to ListItemStartPadding and ListItemEndPadding.
-    val CategoryHorizontalPadding = 16.dp
-    val CategoryTopPadding = 24.dp
+    // Matches Command horizontal section alignment.
+    val CategoryHorizontalPadding = 8.dp
+    val CategoryTopPadding = 22.dp
     val CategoryBottomPadding = 8.dp
 
     val MaxWidth = 720.dp
 
-    val ListPadding = PaddingValues(horizontal = HorizontalPadding)
+    val ListPadding = PaddingValues(horizontal = HorizontalPadding, vertical = 8.dp)
 
     val containerColor: Color
-        @Composable get() = MaterialTheme.colorScheme.surfaceContainer
+        @Composable get() = MaterialTheme.colorScheme.surface
     val scrolledContainerColor: Color
-        @Composable get() = MaterialTheme.colorScheme.surfaceContainerHighest
+        @Composable get() = MaterialTheme.colorScheme.surface
 
     @Composable
     fun appBarColors() = TopAppBarDefaults.topAppBarColors(
         containerColor = containerColor,
         scrolledContainerColor = scrolledContainerColor,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
     )
 
     @Composable
-    fun preferenceColors() = ListItemDefaults.segmentedColors(
-        containerColor = MaterialTheme.colorScheme.surfaceBright,
-        disabledContainerColor = MaterialTheme.colorScheme.surfaceBright,
-    )
+    fun preferenceColors(): ListItemColors {
+        val colors = MaterialTheme.colorScheme
+        return ListItemDefaults.segmentedColors(
+            containerColor = colors.surfaceContainerLow,
+            contentColor = colors.onSurface,
+            supportingContentColor = colors.onSurfaceVariant,
+            disabledContainerColor = colors.surfaceContainerLow.copy(alpha = 0.55f),
+            disabledContentColor = colors.onSurface.copy(alpha = 0.42f),
+            disabledSupportingContentColor = colors.onSurfaceVariant.copy(alpha = 0.42f),
+        )
+    }
 
     @Composable
-    fun preferenceInfoColors() = ListItemDefaults.segmentedColors(
-        containerColor = containerColor,
-        disabledContainerColor = containerColor,
-    )
+    fun preferenceInfoColors(): ListItemColors {
+        val colors = MaterialTheme.colorScheme
+        return ListItemDefaults.segmentedColors(
+            containerColor = colors.surfaceContainer,
+            contentColor = colors.onSurfaceVariant,
+            supportingContentColor = colors.onSurfaceVariant,
+            disabledContainerColor = colors.surfaceContainer,
+            disabledContentColor = colors.onSurfaceVariant,
+            disabledSupportingContentColor = colors.onSurfaceVariant,
+        )
+    }
 
     @Composable
-    fun switchColors() = SwitchDefaults.colors(
-        checkedIconColor = SwitchDefaults.colors().checkedTrackColor,
-    )
+    fun switchColors(): SwitchColors {
+        val colors = MaterialTheme.colorScheme
+        return SwitchDefaults.colors(
+            checkedThumbColor = colors.onPrimary,
+            checkedTrackColor = colors.primary,
+            checkedBorderColor = colors.primary,
+            checkedIconColor = colors.primary,
+            uncheckedThumbColor = colors.onSurfaceVariant,
+            uncheckedTrackColor = colors.surfaceContainerHighest,
+            uncheckedBorderColor = colors.outline,
+            uncheckedIconColor = colors.surfaceContainerHighest,
+        )
+    }
+}
+
+@Composable
+private fun Modifier.commandDeckSlice(shape: Shape): Modifier {
+    val stroke = MaterialTheme.colorScheme.outlineVariant
+    val rounded = shape as? RoundedCornerShape ?: return this.clip(shape)
+    val density = LocalDensity.current
+    val probe = androidx.compose.ui.geometry.Size(1000f, 1000f)
+    val topRadius = rounded.topStart.toPx(probe, density)
+    val bottomRadius = rounded.bottomStart.toPx(probe, density)
+    val first = topRadius > 0.5f
+    val last = bottomRadius > 0.5f
+
+    return if (first && last) {
+        this
+            .clip(shape)
+            .border(1.dp, stroke, shape)
+    } else {
+        this
+            .clip(shape)
+            .drawWithContent {
+                drawContent()
+                val s = 1.dp.toPx()
+                val half = s / 2f
+                val r = if (first) rounded.topStart.toPx(size, this) else rounded.bottomStart.toPx(size, this)
+                drawLine(
+                    color = stroke,
+                    start = Offset(half, if (first) r else 0f),
+                    end = Offset(half, if (last) size.height - r else size.height),
+                    strokeWidth = s,
+                )
+                drawLine(
+                    color = stroke,
+                    start = Offset(size.width - half, if (first) r else 0f),
+                    end = Offset(size.width - half, if (last) size.height - r else size.height),
+                    strokeWidth = s,
+                )
+                if (first) {
+                    drawLine(
+                        color = stroke,
+                        start = Offset(r, half),
+                        end = Offset(size.width - r, half),
+                        strokeWidth = s,
+                    )
+                }
+                if (last) {
+                    drawLine(
+                        color = stroke,
+                        start = Offset(r, size.height - half),
+                        end = Offset(size.width - r, size.height - half),
+                        strokeWidth = s,
+                    )
+                } else {
+                    val inset = 14.dp.toPx()
+                    drawLine(
+                        color = stroke,
+                        start = Offset(inset, size.height - half),
+                        end = Offset(size.width - inset, size.height - half),
+                        strokeWidth = s,
+                    )
+                }
+            }
+    }
 }
 
 @Composable
@@ -138,16 +237,23 @@ fun PreferenceCategory(
             .fillMaxWidth()
             .padding(
                 start = PreferenceDefaults.CategoryHorizontalPadding,
-                top = PreferenceDefaults.CategoryTopPadding - segmentedGap,
+                top = (PreferenceDefaults.CategoryTopPadding - segmentedGap).coerceAtLeast(0.dp),
                 end = PreferenceDefaults.CategoryHorizontalPadding,
-                bottom = PreferenceDefaults.CategoryBottomPadding - segmentedGap,
+                bottom = (PreferenceDefaults.CategoryBottomPadding - segmentedGap).coerceAtLeast(0.dp),
             )
             .then(modifier),
         contentAlignment = Alignment.CenterStart,
     ) {
-        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.primary) {
-            ProvideTextStyle(value = MaterialTheme.typography.labelLarge) {
-                // This is a separate box so that the focusable item is not full-width.
+        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
+            ProvideTextStyle(
+                value = MaterialTheme.typography.labelSmall.copy(
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.0.sp,
+                ),
+            ) {
+                // Separate box so the accessibility heading node is not full-width.
                 Box(modifier = Modifier.semantics(mergeDescendants = true) { heading() }) {
                     title()
                 }
@@ -172,7 +278,10 @@ fun Preference(
     SegmentedListItem(
         onClick = onClick,
         shapes = shapes,
-        modifier = Modifier.widthIn(max = PreferenceDefaults.MaxWidth).then(modifier),
+        modifier = Modifier
+            .widthIn(max = PreferenceDefaults.MaxWidth)
+            .commandDeckSlice(shapes.shape)
+            .then(modifier),
         enabled = enabled,
         supportingContent = summary,
         verticalAlignment = verticalAlignment,
@@ -227,6 +336,7 @@ fun SwitchPreference(
         shapes = shapes,
         modifier = Modifier
             .widthIn(max = PreferenceDefaults.MaxWidth)
+            .commandDeckSlice(shapes.shape)
             .toggleable(
                 value = checked,
                 enabled = enabled,
@@ -258,7 +368,7 @@ fun PreferenceGap(
     gap: Dp = PreferenceDefaults.HorizontalPadding,
     segmentedGap: Dp = PreferenceDefaults.SegmentedGap,
 ) {
-    Spacer(modifier = Modifier.size(gap - segmentedGap * 2).then(modifier))
+    Spacer(modifier = Modifier.size((gap - segmentedGap * 2).coerceAtLeast(0.dp)).then(modifier))
 }
 
 @Composable

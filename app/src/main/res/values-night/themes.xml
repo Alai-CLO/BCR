@@ -1,0 +1,11 @@
+<!--
+    SPDX-FileCopyrightText: 2026 Lunaris AOSP
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <style name="Theme.BCR" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+        <!-- Static Command dark background for splash and predictive back edge. -->
+        <item name="android:colorBackground">#FF08090C</item>
+        <item name="android:windowBackground">#FF08090C</item>
+    </style>
+</resources>

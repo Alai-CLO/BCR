@@ -259,7 +259,7 @@ private fun SettingsContent(
     PreferenceColumn(contentPadding = contentPadding) {
         item(key = "general") {
             PreferenceCategory(
-                title = { Text(text = stringResource(R.string.pref_header_general)) },
+                title = { Text(text = stringResource(R.string.pref_header_general).uppercase()) },
                 modifier = Modifier.animateItem(),
             )
         }
@@ -377,7 +377,7 @@ private fun SettingsContent(
 
         item(key = "about") {
             PreferenceCategory(
-                title = { Text(text = stringResource(R.string.pref_header_about)) },
+                title = { Text(text = stringResource(R.string.pref_header_about).uppercase()) },
                 modifier = Modifier.animateItem(),
             )
         }
@@ -396,7 +396,7 @@ private fun SettingsContent(
         if (isDebugMode) {
             item(key = "debug") {
                 PreferenceCategory(
-                    title = { Text(text = stringResource(R.string.pref_header_debug)) },
+                    title = { Text(text = stringResource(R.string.pref_header_debug).uppercase()) },
                     modifier = Modifier.animateItem(),
                 )
             }

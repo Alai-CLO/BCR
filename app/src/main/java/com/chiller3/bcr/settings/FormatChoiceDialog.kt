@@ -21,6 +21,7 @@ import com.chiller3.bcr.format.Format
 import com.chiller3.bcr.format.RangedParamInfo
 import com.chiller3.bcr.format.RangedParamType
 import com.chiller3.bcr.format.RangedSampleRateInfo
+import com.chiller3.bcr.ui.CommandAlertDialogDefaults
 import com.chiller3.bcr.ui.Preference
 import com.chiller3.bcr.ui.PreferenceColumn
 import com.chiller3.bcr.ui.betterSegmentedShapes
@@ -91,6 +92,11 @@ fun FormatChoiceDialog(
     val choices = actionChoices(action)
 
     AlertDialog(
+        shape = CommandAlertDialogDefaults.shape,
+        containerColor = CommandAlertDialogDefaults.containerColor,
+        titleContentColor = CommandAlertDialogDefaults.titleContentColor,
+        textContentColor = CommandAlertDialogDefaults.textContentColor,
+        tonalElevation = CommandAlertDialogDefaults.tonalElevation,
         title = { Text(text = actionTitle(action)) },
         text = {
             PreferenceColumn(fillScreen = false) {

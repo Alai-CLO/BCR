@@ -36,6 +36,7 @@ import com.chiller3.bcr.output.OutputFilenameGenerator
 import com.chiller3.bcr.template.Template
 import com.chiller3.bcr.template.TemplateSyntaxColors
 import com.chiller3.bcr.template.templateSyntaxColors
+import com.chiller3.bcr.ui.CommandAlertDialogDefaults
 
 @Composable
 fun FilenameTemplateDialog(
@@ -50,6 +51,11 @@ fun FilenameTemplateDialog(
     val template = tryParseInput(input.text.toString(), syntaxColors)
 
     AlertDialog(
+        shape = CommandAlertDialogDefaults.shape,
+        containerColor = CommandAlertDialogDefaults.containerColor,
+        titleContentColor = CommandAlertDialogDefaults.titleContentColor,
+        textContentColor = CommandAlertDialogDefaults.textContentColor,
+        tonalElevation = CommandAlertDialogDefaults.tonalElevation,
         title = { Text(text = stringResource(R.string.filename_template_dialog_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(state = rememberScrollState())) {

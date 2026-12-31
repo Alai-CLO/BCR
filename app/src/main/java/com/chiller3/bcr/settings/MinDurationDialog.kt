@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.text.isDigitsOnly
 import com.chiller3.bcr.R
+import com.chiller3.bcr.ui.CommandAlertDialogDefaults
 
 @Composable
 fun MinDurationDialog(
@@ -42,6 +43,11 @@ fun MinDurationDialog(
     }
 
     AlertDialog(
+        shape = CommandAlertDialogDefaults.shape,
+        containerColor = CommandAlertDialogDefaults.containerColor,
+        titleContentColor = CommandAlertDialogDefaults.titleContentColor,
+        textContentColor = CommandAlertDialogDefaults.textContentColor,
+        tonalElevation = CommandAlertDialogDefaults.tonalElevation,
         title = { Text(text = stringResource(R.string.min_duration_dialog_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(state = rememberScrollState())) {

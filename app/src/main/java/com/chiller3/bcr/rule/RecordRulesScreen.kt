@@ -150,7 +150,7 @@ private fun RecordRulesContent(
 
         item(key = "rules") {
             PreferenceCategory(
-                title = { Text(text = stringResource(R.string.pref_header_rules)) },
+                title = { Text(text = stringResource(R.string.pref_header_rules).uppercase()) },
                 modifier = Modifier.animateItem(),
             )
         }

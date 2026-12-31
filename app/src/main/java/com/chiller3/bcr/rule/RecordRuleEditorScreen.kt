@@ -188,7 +188,7 @@ fun RecordRuleEditorContent(
         if (!isDefault) {
             item(key = "rule_conditions") {
                 PreferenceCategory(
-                    title = { Text(text = stringResource(R.string.pref_header_rule_conditions)) },
+                    title = { Text(text = stringResource(R.string.pref_header_rule_conditions).uppercase()) },
                     modifier = Modifier.animateItem(),
                 )
             }
@@ -241,7 +241,7 @@ fun RecordRuleEditorContent(
 
         item(key = "rule_actions") {
             PreferenceCategory(
-                title = { Text(text = stringResource(R.string.pref_header_rule_actions)) },
+                title = { Text(text = stringResource(R.string.pref_header_rule_actions).uppercase()) },
                 modifier = Modifier.animateItem(),
             )
         }

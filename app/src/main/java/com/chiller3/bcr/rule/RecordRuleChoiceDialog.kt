@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.chiller3.bcr.R
+import com.chiller3.bcr.ui.CommandAlertDialogDefaults
 import com.chiller3.bcr.ui.Preference
 import com.chiller3.bcr.ui.PreferenceColumn
 import com.chiller3.bcr.ui.betterSegmentedShapes
@@ -74,6 +75,11 @@ fun RecordRuleChoiceDialog(
     val choices = actionChoices(action)
 
     AlertDialog(
+        shape = CommandAlertDialogDefaults.shape,
+        containerColor = CommandAlertDialogDefaults.containerColor,
+        titleContentColor = CommandAlertDialogDefaults.titleContentColor,
+        textContentColor = CommandAlertDialogDefaults.textContentColor,
+        tonalElevation = CommandAlertDialogDefaults.tonalElevation,
         title = { Text(text = actionTitle(action)) },
         text = {
             PreferenceColumn(fillScreen = false) {
